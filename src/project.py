@@ -4,6 +4,7 @@ import pygame, time
 # Screen Display
 def main():
     pygame.init()
+    pygame.time.Clock()
     pygame.display.set_caption("Pomodoro Tomodachi")
     resolution = (400, 500)
     screen = pygame.display.set_mode(resolution)
