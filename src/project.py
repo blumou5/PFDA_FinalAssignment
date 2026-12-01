@@ -1,13 +1,20 @@
 import pygame
 
+# class Button():
+    
+
 def countdown_timer():
     # Clock & Screen
     clock = pygame.time.Clock()
     width = 500
     height = 600
+    placeholder_time = 20
+    pygame.time.set_timer(pygame.USEREVENT, 1000)
     # Text
     timer_color = (0, 0, 0)
     timer_font = pygame.font.SysFont("Consolas", 120)
+    timer_text = timer_font.render(f"{placeholder_time}", True, f"{timer_color}")
+    
 
 
 def main():
@@ -21,6 +28,7 @@ def main():
     background = (28, 0, 61)
     screen.fill(background)
     pygame.display.flip()
+
     # Game Loop
     running = True
     while running:
