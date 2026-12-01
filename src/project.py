@@ -1,8 +1,13 @@
 import pygame
 
 def countdown_timer():
-    # Clock
+    # Clock & Screen
     clock = pygame.time.Clock()
+    width = 500
+    height = 600
+    # Text
+    timer_color = (0, 0, 0)
+    timer_font = pygame.font.SysFont("Consolas", 120)
 
 
 def main():
@@ -12,13 +17,17 @@ def main():
     # Resolution
     resolution = (500, 600)
     screen = pygame.display.set_mode(resolution)
+    # Background
+    background = (28, 0, 61)
+    screen.fill(background)
+    pygame.display.flip()
     # Game Loop
     running = True
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-        pygame.display.flip()
+
 
 
 if __name__ == "__main__":
