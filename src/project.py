@@ -18,12 +18,12 @@ def timer():
 
     # Timer Text
     timer_font = pygame.font.Font('Consolas', 120)
-    timer_text = timer_font.render(f"{work_length}", True, "white")
+    timer_text = timer_font.render(f"{work_length}", True, "#FFFFFF")
     timer_text_rect = timer_text.get_rect(center=(width/2, length/2-25))
 
 
 
-def main():
+def main(timer_text, timer_text_rect):
     pygame.init()
     # Screen Display
     pygame.display.set_caption("Pomodoro Tomodachi")
@@ -38,7 +38,7 @@ def main():
                 running = False
         pygame.display.flip()
     # Blits
-    resolution.blit()
+    resolution.blit(timer_text, timer_text_rect)
 
 
 if __name__ == "__main__":
