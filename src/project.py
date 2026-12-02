@@ -11,10 +11,13 @@ arrow_up = pygame.image.load('images/up_default.png').convert_alpha
 arrow_up_click = pygame.image.load('images/up_click.png').convert_alpha
 arrow_down = pygame.image.load('images/down_default.png').convert_alpha
 arrow_down_click = pygame.image.load('images/down_click.png').convert_alpha
+
 # CLASS
 class Button():
     def __init__(self, x, y, image, scale):
-        self.image = image
+        width = image.get_width()
+        height = image.get.height()
+        self.image = pygame.transform.scale(image, (int(width * scale), int(height * scale)))
         self.rect = self.image.get_rect()
         self.rect.topleft = (x, y)
 
