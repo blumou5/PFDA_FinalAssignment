@@ -24,6 +24,10 @@ class Button():
     def draw(self):
         screen.blit(self.image, (self.rect.x, self.rect.y))
 
+# ARROW BUTTON INSTANCES
+up_arrow = Button(150, 200, arrow_up, 20)
+down_arrow = Button(250, 200, arrow_down, 20)
+
 def get_font(size):
     return pygame.font.Font("zerofour.TTF", size)
 
