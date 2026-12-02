@@ -12,6 +12,11 @@ arrow_up_click = pygame.image.load('images/up_click.png').convert_alpha
 arrow_down = pygame.image.load('images/down_default.png').convert_alpha
 arrow_down_click = pygame.image.load('images/down_click.png').convert_alpha
 
+# HELLO, FUTURE ME. WE STOPPED HERE TO FIGURE OUT HOW TO GET THE BUTTONS WORKING.
+# WE'RE STUCK BECAUSE get_width() ISN'T WORKING RIGHT. JUST STAY CALM.
+# I AM NOT RESTARTING THIS CODE AGAIN, SO FIX IT!!!!!
+
+
 # CLASS
 class Button():
     def __init__(self, x, y, image, scale):
@@ -33,10 +38,11 @@ def get_font(size):
 
 def set_clock():
     while True:
+        screen.fill((21, 8, 38))
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-        screen.fill((21, 8, 38))
+
         pygame.display.update()
 set_clock()
