@@ -2,26 +2,25 @@ import pygame
 
 pygame.init()
 
-# button class
-class Button():
-    def __init__():
-
-# Window Screen
-
-resolution = (500, 600)
-
-screen = pygame.display.set_mode(resolution)
+# Screen Info
 pygame.display.set_caption("Pomodoro Tomodachi")
+screen = pygame.display.set_mode((500, 600))
 
 black = (0, 0, 0)
 white = (255, 255, 255)
-font = pygame.font.SysFont('zerofour.TTF', 120)
-
-# def pomodoro():
 
 
-def start_menu():
+
+# font = pygame.font.SysFont("assets/zerofour.TTF", 120) <--- FIX THIS THING
+
+def pomodoro():
     while True:
-        screen.fill(black)
-        mouse = pygame.mouse.get_pos()
-        click = pygame.mouse.get_pressed()
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+
+def set_clock():
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
