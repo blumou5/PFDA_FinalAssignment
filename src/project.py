@@ -15,6 +15,6 @@ def set_clock():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-        screen.fill((50, 50, 50))
+        screen.fill((21, 8, 38))
         pygame.display.update()
 set_clock()
