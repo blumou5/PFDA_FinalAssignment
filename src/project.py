@@ -2,7 +2,13 @@ import pygame
 
 pygame.init()
 
+# Window Screen
+
 resolution = (500, 600)
-background = (0, 0, 0)
 
 screen = pygame.display.set_mode(resolution)
+pygame.display.set_caption("Pomodoro Tomodachi")
+
+black = (0, 0, 0)
+white = (255, 255, 255)
+font = pygame.font.SysFont('zerofour.TTF', 120)
