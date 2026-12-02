@@ -2,6 +2,10 @@ import pygame
 
 pygame.init()
 
+# button class
+class Button():
+    def __init__():
+
 # Window Screen
 
 resolution = (500, 600)
