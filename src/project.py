@@ -19,3 +19,5 @@ font = pygame.font.SysFont('zerofour.TTF', 120)
 def start_menu():
     while True:
         screen.fill(black)
+        mouse = pygame.mouse.get_pos()
+        click = pygame.mouse.get_pressed()
