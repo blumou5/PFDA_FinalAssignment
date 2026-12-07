@@ -8,8 +8,7 @@ clock = pygame.time.Clock()
 pygame.display.set_caption("Pomodoro Tomodachi")
 screen = pygame.display.set_mode((500,600))
 
-def get_font(size):
-    return pygame.font.Font("zerofour.TTF", size)
+font = pygame.font.SysFont('Consolas', 60)
 #----------------------------------------------------------------------
 class Button():
     def __init__(self, x, y, width, height, buttonText='Button', onclickFunction=None, onePress=False):
@@ -19,14 +18,21 @@ class Button():
         self.height = height
         self.onclickFunction = onclickFunction
         self.onePress = onePress
-        self.alreadyPressed = False
 
         self.fillColors = {
-            'normal' = '#ffffff',
-            'hover' = '#28CDE6',
-            'pressed' = '#4104A4'
+            'normal': '#ffffff',
+            'hover': '#28CDE6',
+            'pressed': '#4104A4'
         }
 
+        self.buttonSurface = pygame.Surface((self.width, self.height))
+        self.buttonRect = pygame.Rect(self.x, self.y, self.width, self.height)
+
+        self.buttonSurf = font.render(buttonText, True, (20, 20, 20))
+
+        self.alreadyPressed = False
+
+        objects.append(self)
 #----------------------------------------------------------------------
 
 
