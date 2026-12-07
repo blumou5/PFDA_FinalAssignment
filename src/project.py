@@ -8,9 +8,19 @@ clock = pygame.time.Clock()
 pygame.display.set_caption("Pomodoro Tomodachi")
 screen = pygame.display.set_mode((500,600))
 
-
 def get_font(size):
     return pygame.font.Font("zerofour.TTF", size)
+#----------------------------------------------------------------------
+class Button():
+    def __init__(self, x, y, width, height, buttonText='Button', onclickFunction=None, onePress=False):
+        self.x = x
+        self.y = y
+        self.width = width
+        self.height = height
+        
+
+#----------------------------------------------------------------------
+
 
 def set_clock():
     while True:
