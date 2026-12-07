@@ -17,7 +17,15 @@ class Button():
         self.y = y
         self.width = width
         self.height = height
-        
+        self.onclickFunction = onclickFunction
+        self.onePress = onePress
+        self.alreadyPressed = False
+
+        self.fillColors = {
+            'normal' = '#ffffff',
+            'hover' = '#28CDE6',
+            'pressed' = '#4104A4'
+        }
 
 #----------------------------------------------------------------------
 
