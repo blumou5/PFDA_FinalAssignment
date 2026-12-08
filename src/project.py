@@ -79,10 +79,12 @@ class Button():
             ])
             screen.blit(self.buttonSurface, self.buttonRect)
 
+class Timer():
+    def __init__(self, work_mins=30, break_mins=5):
+        self.work_time = work_mins * 60
+        self.break_time = break_mins * 60
 #----------------------------------------------------------------------
 def pomodoro():
-    DURATION_MS = 1_800_000
-    end_time = pygame.time.get_ticks() + DURATION_MS
 
     while True:
         for event in pygame.event.get():
