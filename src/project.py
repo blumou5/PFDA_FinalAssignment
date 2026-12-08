@@ -6,9 +6,16 @@ clock = pygame.time.Clock()
 
 # Screen Info
 pygame.display.set_caption("Pomodoro Tomodachi")
-screen = pygame.display.set_mode((500,600))
+screen_w = 500
+screen_h = 600
+screen = pygame.display.set_mode((screen_w, screen_h))
 
-font = pygame.font.SysFont('Consolas', 60)
+# Game Title
+font = pygame.font.SysFont('Consolas', 35, bold=True)
+white = 255, 255, 255
+game_title = font.render("Pomodoro Tomodachi", True, (white))
+game_title_rect = game_title.get_rect(midtop=(screen_w //2, 20))
+
 objects = []
 #----------------------------------------------------------------------
 class Button():
@@ -62,11 +69,13 @@ class Button():
             ])
             screen.blit(self.buttonSurface, self.buttonRect)
 #----------------------------------------------------------------------
-
+# def work_time():
+# def break_time():
 
 def set_clock():
     while True:
         screen.fill((21, 8, 38))
+        screen.blit(game_title, game_title_rect)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
