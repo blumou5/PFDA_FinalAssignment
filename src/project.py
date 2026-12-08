@@ -87,7 +87,7 @@ class Timer():
         self.work_time = work_mins * 60
         self.break_time = break_mins * 60
 
-        self.mode = "work"
+        self.mode = "WORK"
         self.remaining_seconds = self.work_time
         self.running = False
         self.start_btn = None
