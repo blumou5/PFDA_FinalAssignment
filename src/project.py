@@ -79,14 +79,11 @@ class Button():
             ])
             screen.blit(self.buttonSurface, self.buttonRect)
 
-class AdjustableClock():
-    def __init__(self, default_time=30):
-        self.default_time = default_time
-
 #----------------------------------------------------------------------
 def pomodoro():
+    DURATION_MS = 1_800_000
+    end_time = pygame.time.get_ticks() + DURATION_MS
 
-    screen.fill(deep_blue)
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
