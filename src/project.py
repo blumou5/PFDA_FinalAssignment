@@ -79,6 +79,9 @@ class Button():
             ])
             screen.blit(self.buttonSurface, self.buttonRect)
 
+    def set_text(self, text):
+        self.buttonSurf = btn_font.render(text, True, (20, 20, 20))
+
 class Timer():
     def __init__(self, work_mins=30, break_mins=5):
         self.work_time = work_mins * 60
@@ -164,7 +167,7 @@ def pomodoro():
                 pygame.quit()
                 sys.exit()
 
-            Timer.handle_event(event)
+            timer.handle_event(event)
         screen.fill(deep_blue)
 
         timer.draw(screen)
