@@ -1,4 +1,4 @@
-import pygame, sys
+import pygame, sys, random
 
 pygame.init()
 
@@ -22,9 +22,11 @@ white = (255, 255, 255)
 bright_blue = (40, 205, 230)
 deep_blue = (21, 8, 38)
 pinkish = (254, 124, 130)
+minty = (150, 226, 227)
 
 # Game Title ------------------------------------------------------------
-game_title = title_font.render("Pomodoro Tomodachi", True, white)
+phrase = ["Get to work!", "Studying alone?", "Hey, study!", "Stay focused!", "Keep it up!"]
+game_title = title_font.render(f"{random.choice(phrase)}", True, white)
 game_title_rect = game_title.get_rect(midtop=(screen_w //2, 20))
 
 objects = []
@@ -39,9 +41,9 @@ class Button():
         self.onePress = onePress
 
         self.fillColors = {
-            'normal': '#ffffff',
+            'normal': "#349cb4",
             'hover': '#28CDE6',
-            'pressed': '#4104A4'
+            'pressed': "#084050"
         }
 
         self.buttonSurface = pygame.Surface((self.width, self.height))
