@@ -46,7 +46,7 @@ class Button():
         self.buttonSurface = pygame.Surface((self.width, self.height))
         self.buttonRect = pygame.Rect(self.x, self.y, self.width, self.height)
 
-        self.buttonSurf = font.render(buttonText, True, (20, 20, 20))
+        self.buttonSurf = btn_font.render(buttonText, True, (20, 20, 20))
 
         self.alreadyPressed = False
 
@@ -147,7 +147,15 @@ class Timer():
         timer_surf = timer_font.render(time_string, True, active_color)
         timer_rect = timer_surf.get_rect(center=(screen_w // 2, 240))
         surface.blit(timer_surf, timer_rect)
-#----------------------------------------------------------------------
+# Initialize Timer---------------------------------------------------------------------
+timer = Timer(work_mins=30, break_mins=5)
+
+start_btn = Button(70, 390, 160, 65, "Start", timer.toggle)
+reset_btn = Button(270, 390, 160, 65, "Reset", timer.reset)
+skip_btn = Button(145, 475, 210, 55, "Mode", lambda: timer.switch_mode(auto_start=False))
+
+timer.link_start_button(start_btn)
+#-------------------------------------------------------------------------
 def pomodoro():
 
     while True:
@@ -155,11 +163,14 @@ def pomodoro():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-                
+
+            Timer.handle_event(event)
+        screen.fill(deep_blue)
+
+        timer.draw(screen)
         for object in objects:
             object.process()
 
-        
         screen.blit(game_title, game_title_rect)
         pygame.display.flip()
         clock.tick(fps)
