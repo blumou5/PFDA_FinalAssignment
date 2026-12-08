@@ -1,19 +1,29 @@
 import pygame, sys
 
 pygame.init()
-fps = 60
-clock = pygame.time.Clock()
 
-# Screen Info
+# Pygame Clock ---------------------------------------------------------
+clock = pygame.time.Clock()
+fps = 60
+
+# Game State ------------------------------------------------------------
+game_state = "menu"
+
+# Screen Info -----------------------------------------------------------
 pygame.display.set_caption("Pomodoro Tomodachi")
 screen_w = 500
 screen_h = 600
 screen = pygame.display.set_mode((screen_w, screen_h))
+# Font & Colors ---------------------------------------------------------
+title_font = pygame.font.SysFont('Consolas', 35, bold=True)
+btn_font = pygame.font.SysFont('Imperial', 50)
+timer_font = pygame.font.SysFont('Consolas', 95, bold=True)
+white = (255, 255, 255)
+bright_blue = (40, 205, 230)
+deep_blue = (21, 8, 38)
 
-# Game Title
-font = pygame.font.SysFont('Consolas', 35, bold=True)
-white = 255, 255, 255
-game_title = font.render("Pomodoro Tomodachi", True, (white))
+# Game Title ------------------------------------------------------------
+game_title = title_font.render("Pomodoro Tomodachi", True, white)
 game_title_rect = game_title.get_rect(midtop=(screen_w //2, 20))
 
 objects = []
@@ -42,7 +52,7 @@ class Button():
 
         objects.append(self)
 
-    def mouseInteractions(self):
+    def process(self):
     
             mousePos = pygame.mouse.get_pos()
             
@@ -68,21 +78,26 @@ class Button():
                 self.buttonRect.height/2 - self.buttonSurf.get_rect().height/2
             ])
             screen.blit(self.buttonSurface, self.buttonRect)
-#----------------------------------------------------------------------
-# def work_time():
-# def break_time():
 
-def set_clock():
+class AdjustableClock():
+    def __init__(self, default_time=30):
+        self.default_time = default_time
+
+#----------------------------------------------------------------------
+def pomodoro():
+
+    screen.fill(deep_blue)
     while True:
-        screen.fill((21, 8, 38))
-        screen.blit(game_title, game_title_rect)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+                
         for object in objects:
             object.process()
 
+        
+        screen.blit(game_title, game_title_rect)
         pygame.display.flip()
         clock.tick(fps)
-set_clock()
+pomodoro()
