@@ -26,8 +26,8 @@ minty = (150, 226, 227)
 
 # Game Title ------------------------------------------------------------
 phrase = ["Get to work!", "Studying alone?", "Hey, study!", "Stay focused!", "Keep it up!"]
-game_title = title_font.render(f"{random.choice(phrase)}", True, white)
-game_title_rect = game_title.get_rect(midtop=(screen_w //2, 20))
+fun_title = title_font.render(f"{random.choice(phrase)}", True, white)
+fun_title_rect = fun_title.get_rect(midtop=(screen_w //2, 20))
 
 objects = []
 #----------------------------------------------------------------------
