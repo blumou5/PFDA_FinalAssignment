@@ -35,7 +35,7 @@ class Button():
 
         objects.append(self)
 
-    def process(self):
+    def mouseInteractions(self):
     
             mousePos = pygame.mouse.get_pos()
             
