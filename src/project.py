@@ -90,6 +90,63 @@ class Timer():
         self.start_btn = None
         self.tick_event = pygame.USEREVENT + 1
         pygame.time.set_timer(self.tick_event, 1000)
+
+    def link_start_button(self, btn):
+        self.start_btn = btn
+
+    def _sync_button_text(self):
+        if self.start_btn:
+            self.start_btn.set_text("Pause" if self.running else "Start")
+
+    def toggle(self):
+        if self.remaining_seconds > 0:
+            self.running = not self.running
+            self._sync_button_text()
+
+    def reset(self):
+        self.running = False
+        self.remaining_seconds = self.work_time if self.mode == "WORK" else self.break_time
+        self._sync_button_text()
+
+    def switch_mode(self, auto_start=False):
+        if self.mode == "WORK":
+            self.mode = "BREAK"
+            self.remaining_seconds = self.break_time
+        else:
+            self.mode = "WORK"
+            self.remaining_seconds = self.work_time
+
+        self.running = auto_start
+        self._sync_button_text()
+
+    def handle_event(self, event):
+        if event.type == self.tick_event and self.running:
+            if self.remaining_seconds > 0:
+                self.remaining_seconds -= 1
+            else:
+                self.switch_mode(auto_start=True)
+
+    def draw(self, surface):
+        if self.mode == "WORK":
+            mode_label = "FOCUS TIME"
+            active_color = bright_blue
+        else:
+            mode_label = "BREAK TIME"
+            active_color = bright_blue
+
+        # FOR MODES
+        mode_surf = title_font.render(mode_label, True, active_color)
+        mode_rect = mode_surf.get_rect(center=(screen_w // 2, 130))
+        surface.blit(mode_surf, mode_rect)
+
+        # FOR TIMER
+        minutes = self.remaining_seconds // 60
+        seconds = self.remaining_seconds % 60
+        time_string = f"{minutes:02d}:{seconds:02d}"
+
+        timer_surf = timer_font.render(time_string, True, active_color)
+        timer_rect = timer_surf.get_rect(center=(screen_w // 2, 240))
+        surface.blit(timer_surf, timer_rect)
 #----------------------------------------------------------------------
 def pomodoro():
 
