@@ -17,10 +17,11 @@ screen = pygame.display.set_mode((screen_w, screen_h))
 # Font & Colors ---------------------------------------------------------
 title_font = pygame.font.SysFont('Consolas', 35, bold=True)
 btn_font = pygame.font.SysFont('Imperial', 50)
-timer_font = pygame.font.SysFont('Consolas', 95, bold=True)
+timer_font = pygame.font.SysFont('Consolas', 150, bold=True)
 white = (255, 255, 255)
 bright_blue = (40, 205, 230)
 deep_blue = (21, 8, 38)
+pinkish = (254, 124, 130)
 
 # Game Title ------------------------------------------------------------
 game_title = title_font.render("Pomodoro Tomodachi", True, white)
@@ -147,7 +148,7 @@ class Timer():
         seconds = self.remaining_seconds % 60
         time_string = f"{minutes:02d}:{seconds:02d}"
 
-        timer_surf = timer_font.render(time_string, True, active_color)
+        timer_surf = timer_font.render(time_string, True, pinkish)
         timer_rect = timer_surf.get_rect(center=(screen_w // 2, 240))
         surface.blit(timer_surf, timer_rect)
 # Initialize Timer---------------------------------------------------------------------
