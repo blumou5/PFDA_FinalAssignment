@@ -83,6 +83,13 @@ class Timer():
     def __init__(self, work_mins=30, break_mins=5):
         self.work_time = work_mins * 60
         self.break_time = break_mins * 60
+
+        self.mode = "work"
+        self.remaining_seconds = self.work_time
+        self.running = False
+        self.start_btn = None
+        self.tick_event = pygame.USEREVENT + 1
+        pygame.time.set_timer(self.tick_event, 1000)
 #----------------------------------------------------------------------
 def pomodoro():
 
